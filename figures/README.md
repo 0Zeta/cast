@@ -189,13 +189,11 @@ A case JSON can be a list, `{"cases": [...]}`, or an object keyed by case ID:
 
 The source manifest is a CSV with unique `video_id`, optional
 `video_path`/`audio_path`, and optional `media_time_origin_s` (default zero).
-Labels use CAST's
-`video_id,target,fake_segments_json` schema with half-open seconds.
+Labels use the `video_id,target,fake_segments_json` schema with half-open seconds.
 
 The exporter reads `proposals_ranked.csv` as the final ranking output.
 It writes half-open proposal times from inclusive frame bounds.
-It computes maximum per-proposal IoU against GT through CAST's float32 evaluator
-function.
+It uses the float32 evaluator to compute maximum per-proposal IoU against ground truth.
 IoU inputs use the evaluator's shared `proposal_seconds` conversion; displayed
 times retain natural `frame / rate` precision.
 It never reorders proposals by an alternative score.

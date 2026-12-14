@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scan and evaluate a CAST protocol, or evaluate an existing run."""
+"""Scan and evaluate a protocol, or evaluate an existing run."""
 
 import argparse
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the CAST pipeline for a published protocol."""
+"""Run the pipeline for a published protocol."""
 
 from __future__ import annotations
 

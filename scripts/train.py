@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train neural heads or fit and scan a CAST protocol."""
+"""Train neural heads or fit and scan a protocol."""
 
 import argparse
 import sys

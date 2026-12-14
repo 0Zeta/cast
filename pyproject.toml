@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cast"
 version = "0.1.0"
-description = "CAST: genuine-reference audio-visual temporal forgery localization and detection"
+description = "Genuine-reference audio-visual temporal forgery localization and detection"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

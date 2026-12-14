@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run one published CAST ablation with its scan and ranker fit policy."""
+"""Run one published ablation with its scan and ranker fit policy."""
 
 import argparse
 

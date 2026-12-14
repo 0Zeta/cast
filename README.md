@@ -1,15 +1,13 @@
-# CAST
-
-Code for **Audio-Visual Temporal Forgery Localization without Training on Deepfakes**
+# Audio-Visual Temporal Forgery Localization without Training on Deepfakes
 
 Lucas Schnack, Florian Hunecke, Mariana-Iuliana Georgescu, Radu Tudor Ionescu, A. Sophia Koepke
 
 WACV 2027
 
-CAST localizes temporal forgeries using frozen AV-HuBERT features and genuine
-reference clips. It combines five scalar score sequences and a vector synchrony
-residual through 22 interval-test channels. A cross-clip proposal ranker learns
-from controlled corruptions.
+Our method localizes temporal forgeries using frozen AV-HuBERT features and genuine reference clips.
+It combines five scalar score sequences and a vector synchrony residual through 22 interval-test channels.
+A cross-clip proposal ranker learns from controlled corruptions.
+Code may still refer to our method as CAST (Conformal Audio-visual Scan Test).
 
 ## Install
 
@@ -20,7 +18,8 @@ python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -e '.[cache]'
 
-export CAST_WORK_DIR=/path/to/cast-work
+export WORK_DIR=/path/to/work
+export CAST_WORK_DIR="$WORK_DIR"
 export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 ```
@@ -34,7 +33,7 @@ The example uses the AV-Deepfake1M external-reference protocol.
 Neural checkpoints are in `models/checkpoints/`.
 Obtain benchmark media and metadata from their distributors.
 
-Prepare the inputs under `CAST_WORK_DIR` in this order:
+Prepare the inputs under `WORK_DIR` in this order:
 
 | Step | Command | Input -> output | Guide |
 | --- | --- | --- | --- |
@@ -62,7 +61,7 @@ Evaluate using the supplied proposal ranker:
 python scripts/evaluate.py \
   --run runs/av1m \
   --out runs/av1m \
-  --manifest "$CAST_WORK_DIR/manifests/avdeepfake1m_validation.csv" \
+  --manifest "$WORK_DIR/manifests/avdeepfake1m_validation.csv" \
   --bootstrap 20000
 ```
 
@@ -118,27 +117,27 @@ Each type folder holds its layout, components, and styles.
 `figures/shared/` holds common styles, assets, fonts, case lists, and Python helpers.
 [Figure options](figures/README.md) describe case selection and render targets.
 
-## Retrain CAST
+## Retrain the neural heads
 
 This route adds head training before steps 4-5.
 Extract genuine source clips with the primary encoder and
 `--blend-purpose artifact-head`.
-Use `--mode visual-blend` for `$CAST_WORK_DIR/features/artifact-visual`.
-Use `--mode audio-blend` for `$CAST_WORK_DIR/features/artifact-audio`.
+Use `--mode visual-blend` for `$WORK_DIR/features/artifact-visual`.
+Use `--mode audio-blend` for `$WORK_DIR/features/artifact-audio`.
 
 Defaults are in [heads.json](configs/heads.json).
 Train the neural heads on the primary encoder's genuine reference features:
 
 ```sh
 python scripts/train.py heads \
-  --features "$CAST_WORK_DIR/features/avdeepfake1m_reference-primary" \
-  --visual-blend "$CAST_WORK_DIR/features/artifact-visual" \
-  --audio-blend "$CAST_WORK_DIR/features/artifact-audio" \
-  --out "$CAST_WORK_DIR/heads" \
+  --features "$WORK_DIR/features/avdeepfake1m_reference-primary" \
+  --visual-blend "$WORK_DIR/features/artifact-visual" \
+  --audio-blend "$WORK_DIR/features/artifact-audio" \
+  --out "$WORK_DIR/heads" \
   --device cuda
 ```
 
-The command writes seven checkpoints under `$CAST_WORK_DIR/heads`.
+The command writes seven checkpoints under `$WORK_DIR/heads`.
 Build the scores and corpus using those checkpoint paths:
 
 | Command | Checkpoint arguments |
@@ -153,7 +152,7 @@ python scripts/train.py \
   --protocol avdeepfake1m_external_reference \
   --out runs/av1m-retrained \
   --fit-ranker \
-  --self-splice-manifest "$CAST_WORK_DIR/manifests/self_splice_sources.csv"
+  --self-splice-manifest "$WORK_DIR/manifests/self_splice_sources.csv"
 ```
 
 Evaluate with `--run runs/av1m-retrained --out runs/av1m-retrained`.
@@ -167,8 +166,8 @@ python scripts/ablations.py \
   --arm without_audio_boundary_cue \
   --run runs/av1m \
   --out runs/no-boundary-cue \
-  --manifest "$CAST_WORK_DIR/manifests/avdeepfake1m_validation.csv" \
-  --self-splice-manifest "$CAST_WORK_DIR/manifests/self_splice_sources.csv"
+  --manifest "$WORK_DIR/manifests/avdeepfake1m_validation.csv" \
+  --self-splice-manifest "$WORK_DIR/manifests/self_splice_sources.csv"
 ```
 
 [Ablation definitions](configs/ablations/definitions.json) specify each arm's
@@ -205,7 +204,7 @@ If you find this code useful, please cite:
 
 ## License and acknowledgments
 
-CAST code uses the [MIT license](LICENSE).
+The code uses the [MIT license](LICENSE).
 AV-HuBERT, Fairseq, dlib, the mean-face template from
 `mpc001/Lipreading_using_Temporal_Convolutional_Networks`, and each benchmark
 retain their respective terms.

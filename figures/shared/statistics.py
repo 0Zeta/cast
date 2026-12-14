@@ -72,7 +72,7 @@ def localization(paths: list[Path], *, view='benchmark', intervals=False) -> dic
                 points.append(item)
             if not points:
                 raise ValueError(f'{path}: no saved {prefix} metrics')
-            panel['series'].append({'name': ('CAST (' + name + ')') if view == 'comparison' else name,
+            panel['series'].append({'name': ('Ours (' + name + ')') if view == 'comparison' else name,
                                     'points': points, 'markers': view == 'comparison'})
     citation = None
     if view == 'comparison' and all(dataset == 'AV-Deepfake1M' for dataset in datasets):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build standalone CAST figures from saved runs or local C22 case packages."""
+"""Build standalone figures from saved runs or local C22 case packages."""
 from __future__ import annotations
 
 import argparse

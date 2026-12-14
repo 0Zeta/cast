@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper below."
-title: "CAST: audio-visual temporal forgery localization without training on deepfakes"
+title: "Audio-Visual Temporal Forgery Localization without Training on Deepfakes"
 type: software
 authors:
   - family-names: Schnack

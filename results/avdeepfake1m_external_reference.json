@@ -557,7 +557,7 @@
             "source": "published trimmed AV-Deepfake1M 10k protocol"
           }
         ],
-        "fit_contract": "CAST null/calibration/fusion references use the frozen AV-Deepfake1M training genuine pool plus the controlled self-splice corpus; no validation-forgery media, labels, intervals, or durations are numerical fit inputs. Design contacts and full-manifest exclusions are disclosed separately",
+        "fit_contract": "The null, calibration, and fusion references use the frozen AV-Deepfake1M training genuine pool plus the controlled self-splice corpus; no validation-forgery media, labels, intervals, or durations are numerical fit inputs. Design contacts and full-manifest exclusions are disclosed separately",
         "matched_dimensions": [
           "released 10,000-clip evaluation list",
           "input-level leading-silence trimming",

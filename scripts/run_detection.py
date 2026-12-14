@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run CAST from score caches and JSON configuration."""
+"""Run detection from score caches and JSON configuration."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ def load_config_argument(path: str | Path) -> CastConfig:
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(
         description=(
-            "Run CAST detection from local score caches."
+            "Run detection from local score caches."
         ),
     )
     ap.add_argument(

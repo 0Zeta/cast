@@ -315,7 +315,7 @@ def build_fakeavceleb_avpf(args: argparse.Namespace) -> None:
             f"{omitted}")
     if len(derived) != 6_666:
         raise ValueError(
-            f"CAST/AVPF availability join has {len(derived):,} rows; "
+            f"AVPF FakeAVCeleb availability join has {len(derived):,} rows; "
             "expected 6,666")
 
     rows = [{
@@ -490,7 +490,7 @@ def main(argv: list[str] | None = None) -> None:
 
     fav_avpf = commands.add_parser(
         "fakeavceleb-avpf",
-        help="rebuild the exact 6,666-row CAST/AVPF availability join",
+        help="rebuild the exact 6,666-row AVPF FakeAVCeleb availability join",
     )
     fav_avpf.add_argument(
         "--fakeavceleb-root", required=True,

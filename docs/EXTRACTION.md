@@ -1,7 +1,7 @@
 # Feature and score extraction
 
 Prepare the media manifests in [DATA.md](DATA.md).
-Run the commands below from the CAST repository root.
+Run the commands below from the repository root.
 For custom media, use [extraction-inputs.csv](../examples/extraction-inputs.csv)
 as the manifest template.
 
@@ -29,7 +29,7 @@ Choose the PyTorch index for your accelerator.
 Keep NumPy 1.23.5 for the extraction environment.
 The reference stack used ffmpeg/ffprobe 6.1.1.
 
-Download assets in the Python 3.12 CAST environment:
+Download assets in the Python 3.12 environment:
 
 ```sh
 python scripts/prepare.py assets \
@@ -92,7 +92,7 @@ Reference and corruption-source extractions use untrimmed media.
 
 ## Score caches
 
-Activate the Python 3.12 CAST environment.
+Activate the Python 3.12 environment.
 Build validation scores with the supplied heads:
 
 ```sh
